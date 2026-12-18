@@ -1,0 +1,73 @@
+[
+  {
+    "repo": "Competitive-Programming-Analytics-Platform",
+    "description": null,
+    "topics": [],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ],
+    "stars": 1,
+    "pushedAt": "2026-12-18T16:08:09Z",
+    "url": "https://github.com/VasuS609/Competitive-Programming-Analytics-Platform",
+    "demo": null,
+    "excerpt": "Practice Tracker is a Next.js dashboard with an Express API for public Codeforces, LeetCode, and GitHub profiles. Enter any supported username on the homepage. The app saves profile handles and preferences in the browser and fetches activity from the providers."
+  },
+  {
+    "repo": "Zenora",
+    "description": null,
+    "topics": [],
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ],
+    "stars": 1,
+    "pushedAt": "2025-11-16T14:01:16Z",
+    "url": "https://github.com/VasuS609/Zenora",
+    "demo": null,
+    "excerpt": "Traditional study apps either just provide content OR test you with quizzes. **None force you to actually articulate your understanding.**"
+  },
+  {
+    "repo": "AI-Assistant",
+    "description": null,
+    "topics": [],
+    "languages": [
+      "Python"
+    ],
+    "stars": 0,
+    "pushedAt": "2026-12-07T16:06:04Z",
+    "url": "https://github.com/VasuS609/AI-Assistant",
+    "demo": null
+  },
+  {
+    "repo": "DataTable",
+    "description": null,
+    "topics": [],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "stars": 0,
+    "pushedAt": "2026-12-18T18:14:15Z",
+    "url": "https://github.com/VasuS609/DataTable",
+    "demo": "https://assignment-clx.pages.dev/"
+  },
+  {
+    "repo": "Sweets",
+    "description": null,
+    "topics": [],
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ],
+    "stars": 1,
+    "pushedAt": "2025-12-01T20:31:43Z",
+    "url": "https://github.com/VasuS609/Sweets",
+    "demo": "https://sweets-personality-quiz.vercel.app"
+  }
+]
