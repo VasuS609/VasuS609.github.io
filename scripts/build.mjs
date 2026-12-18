@@ -117,7 +117,8 @@ function heat([name, days, unit, url], index) {
     end = Date.parse(meta[name.toLowerCase()].fetchedAt);
   let sum = 0,
     active = 0,
-    cells = "",
+    paths = ["", "", "", "", ""],
+    counts = [],
     months = "",
     month = -1;
   const start = end - (364 + new Date(end).getUTCDay()) * 86400000;
@@ -128,15 +129,17 @@ function heat([name, days, unit, url], index) {
       x = Math.floor(i / 7) * 14;
     sum += n;
     if (n) active++;
-    if (i % 7 === 0 && d.getUTCMonth() !== month && x < 705) {
+    if (i % 7 === 0 && d.getUTCMonth() !== month && x < 718) {
       month = d.getUTCMonth();
       if (i > 0 || d.getUTCDate() < 10)
         months += `<text x="${x}" y="12">${d.toLocaleString("en", { month: "short", timeZone: "UTC" })}</text>`;
     }
-    cells += `<rect class="l${!n ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4}" x="${x}" y="${22 + (i % 7) * 14}" width="11" height="11" rx="2"><title>${day}: ${n} ${unit}</title></rect>`;
+    counts.push(n);
+    paths[!n ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4] +=
+      `M${x} ${22 + (i % 7) * 14}h11v11h-11Z`;
   }
   const summary = `${sum} ${unit} · ${active} active days`;
-  return `<div id="${name}" class="calendar" tabindex="0" role="region" aria-label="${name} activity" ${index ? "hidden" : ""}><svg viewBox="0 0 740 120" role="img" aria-label="${name}, ${date(start)} to ${date(end)}, ${summary}">${months}${cells}</svg><small>${summary}</small> ${link(url, name)}</div>`;
+  return `<div id="${name}" class="calendar" ${index ? "hidden" : ""}><div class="graph" tabindex="0" role="region" aria-label="${name} activity"><svg data-start="${start}" data-values="${counts}" data-unit="${unit}" viewBox="0 0 740 120" role="img" aria-label="${name}, ${date(start)} to ${date(end)}, ${summary}">${months}${paths.map((d, i) => (d ? `<path class="l${i}" d="${d}"/>` : "")).join("")}</svg></div><small>${summary}</small> ${link(url, name)}</div>`;
 }
 const activity = charts.length
   ? `<section><div class="bar"><h2>Activity</h2><div class="switch">${charts.map(([name], i) => `<button aria-pressed="${!i}" aria-controls="${name}">${name}</button>`).join("")}</div></div>${charts.map(heat).join("")}</section>`

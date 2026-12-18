@@ -46,3 +46,23 @@ for (const btn of document.querySelectorAll("[data-preview]"))
     img.src = btn.dataset.preview;
     modal.showModal();
   };
+for (const graph of document.querySelectorAll(".graph svg")) {
+  const data = graph.dataset,
+    values = data.values.split(",");
+  graph.addEventListener("pointermove", (event) => {
+    const { left, top, width, height } = graph.getBoundingClientRect();
+    const x = Math.floor(((event.clientX - left) * 740) / width / 14);
+    const y = Math.floor((((event.clientY - top) * 120) / height - 22) / 14);
+    const i = x * 7 + y;
+    graph.parentElement.title =
+      y >= 0 && y < 7 && i < values.length
+        ? new Date(Number(data.start) + i * 86400000)
+            .toISOString()
+            .slice(0, 10) +
+          ": " +
+          values[i] +
+          " " +
+          data.unit
+        : "";
+  });
+}

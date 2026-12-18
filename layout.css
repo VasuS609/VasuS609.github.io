@@ -404,3 +404,21 @@ dialog form {
     break-inside: avoid;
   }
 }
+.graph {
+  overflow-x: auto;
+  direction: rtl;
+}
+.graph svg {
+  direction: ltr;
+}
+.projects,
+.event {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+@media print {
+  .projects,
+  .event {
+    content-visibility: visible;
+  }
+}
