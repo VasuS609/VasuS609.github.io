@@ -39,3 +39,5 @@ In **Settings → Pages**, select **GitHub Actions**. The build needs repository
 
 The DataTable demo is independently hosted from [DataTable](https://github.com/VasuS609/DataTable). Museum API failures show labeled sample rows. The preview shows that offline state.
 
+
+The final job runs mobile Lighthouse against the published URL with no repository permissions. Scores appear in the run summary and the JSON report is retained for seven days.

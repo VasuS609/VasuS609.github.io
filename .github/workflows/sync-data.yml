@@ -54,3 +54,21 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
 
+  audit:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Measure public site on mobile
+        run: |
+          npx --yes lighthouse@13.9.0 https://vasus609.github.io/ --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=mobile.json
+          node -e "for(const c of Object.values(require('./mobile.json').categories)){console.log(c.title,Math.round(c.score*100))}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: mobile.json
+          retention-days: 7

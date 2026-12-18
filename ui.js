@@ -1,11 +1,6 @@
-const clock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 function tick() {
   document.querySelector("#ist").textContent =
-    clock.format(new Date()) + " IST";
+    new Date(Date.now() + 330 * 60000).toISOString().slice(11,16) + " IST";
 }
 tick();
 setInterval(tick, 10000);
