@@ -9,10 +9,10 @@
       "CSS"
     ],
     "stars": 1,
-    "pushedAt": "2026-12-18T16:08:09Z",
+    "pushedAt": "2026-12-18T18:28:21Z",
     "url": "https://github.com/VasuS609/Competitive-Programming-Analytics-Platform",
     "demo": null,
-    "excerpt": "Practice Tracker is a Next.js dashboard with an Express API for public Codeforces, LeetCode, and GitHub profiles. Enter any supported username on the homepage. The app saves profile handles and preferences in the browser and fetches activity from the providers."
+    "excerpt": "Your competitive programming practice, in one place. Track public activity across **Codeforces**, **LeetCode**, and **GitHub**—spot your progress, plan what’s next, and find contest problems to revisit."
   },
   {
     "repo": "Zenora",
