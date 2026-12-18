@@ -19,6 +19,7 @@ const server = createServer((req, res) => {
       ".woff2": "font/woff2",
       ".jpg": "image/jpeg",
       ".png": "image/png",
+      ".svg": "image/svg+xml",
       ".pdf": "application/pdf",
     }[extname(f)] || "text/plain",
   );

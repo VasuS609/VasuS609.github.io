@@ -152,34 +152,17 @@ h2,
 .switch button:focus-visible {
   outline: 2px solid var(--accent);
 }
-.calendar svg {
+.calendar img {
   display: block;
   width: 100%;
   margin-bottom: 8px;
 }
-.calendar text {
-  font: 11px var(--mono);
-  fill: var(--soft);
-}
+
 .calendar a {
   float: right;
   font-size: 13px;
 }
-.l0 {
-  fill: var(--raised);
-}
-.l1 {
-  fill: var(--low);
-}
-.l2 {
-  fill: var(--mid);
-}
-.l3 {
-  fill: var(--high);
-}
-.l4 {
-  fill: var(--accent);
-}
+
 .stack {
   margin-bottom: 10px;
 }
@@ -334,7 +317,7 @@ dialog form {
     overflow-x: auto;
     padding-bottom: 8px;
   }
-  .calendar svg {
+  .calendar img {
     min-width: 580px;
   }
   .calendar a {
@@ -408,7 +391,7 @@ dialog form {
   overflow-x: auto;
   direction: rtl;
 }
-.graph svg {
+.graph img {
   direction: ltr;
 }
 .projects,
@@ -421,4 +404,47 @@ dialog form {
   .event {
     content-visibility: visible;
   }
+}
+.graph img {
+  height: auto;
+}
+.external {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  position: relative;
+  vertical-align: 2px;
+}
+.external:after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -1px;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+@media screen {
+  main > section,
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 350px;
+  }
+}
+@media (max-width: 520px) {
+  nav {
+    display: grid;
+    grid-template-columns: max-content max-content 1fr;
+    justify-items: start;
+    gap: 12px 16px;
+  }
+  .bio {
+    min-height: 6.4em;
+  }
+}
+.graph img {
+  aspect-ratio: 740/120;
 }

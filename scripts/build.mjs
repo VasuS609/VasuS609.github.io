@@ -20,7 +20,7 @@ const esc = (v) =>
     .replaceAll('"', "&quot;");
 const link = (url, label) =>
   /^https:\/\//.test(url)
-    ? `<a href="${esc(url)}">${esc(label)} <span aria-hidden="true">↗</span></a>`
+    ? `<a href="${esc(url)}">${esc(label)} <span class="external" aria-hidden="true"></span></a>`
     : "";
 const date = (d) =>
   new Date(d).toLocaleDateString("en-GB", {
@@ -68,7 +68,7 @@ const updated = Object.values(meta)
   .at(-1);
 const theme = `<select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select>`;
 const top = `<header><div><small>${p.location} · <time id="ist">IST</time></small>${theme}</div></header>`;
-const footer = `<footer><a href="mailto:${p.email}">${p.email}</a><small>${updated ? "Data refreshed " + date(updated) : ""}</small><a href="/resume.html">Print résumé</a><a href="#top">Back to top ↑</a></footer>`;
+const footer = `<footer><a href="mailto:${p.email}">${p.email}</a><small>${updated ? "Data refreshed " + date(updated) : ""}</small><a href="/resume.html">Print résumé</a><a href="#top">Back to top</a></footer>`;
 const pages = [];
 function page(path, label, body) {
   const title = esc(p.name + " — " + label),
@@ -84,12 +84,12 @@ function page(path, label, body) {
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(p.bio)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${p.site}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${p.site}/og.png">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, jobTitle: p.title, url: p.site, sameAs: [...Object.values(links), leet, forces], alumniOf: { "@type": "EducationalOrganization", name: p.education } })}</script>
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/layout.css">
+<link rel="preload" href="/fonts/mono.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/layout.css">
 <script defer src="/ui.js"></script>${p.analytics.enabled ? '<script defer data-domain="' + esc(p.analytics.domain) + '" src="https://plausible.io/js/script.js"></script>' : ""}</head>
 <body id="top"><a href="#main" class="skip">Skip to content</a>${top}<main id="main">${path ? '<a href="/" class="back">← Portfolio</a>' : ""}${body}</main>${footer}</body></html>`,
   );
 }
-const nav = `<nav><a download="Vasu-Sahu.pdf" href="/resume.pdf" class="button primary">Résumé ↓</a><button id="email" data-email="${p.email}">Copy email</button>${Object.entries(
+const nav = `<nav><a download="Vasu-Sahu.pdf" href="/resume.pdf" class="button primary">Résumé</a><button id="email" data-email="${p.email}">Copy email</button>${Object.entries(
   links,
 )
   .map(([k, v]) => link(v, k))
@@ -139,7 +139,19 @@ function heat([name, days, unit, url], index) {
       `M${x} ${22 + (i % 7) * 14}h11v11h-11Z`;
   }
   const summary = `${sum} ${unit} · ${active} active days`;
-  return `<div id="${name}" class="calendar" ${index ? "hidden" : ""}><div class="graph" tabindex="0" role="region" aria-label="${name} activity"><svg data-start="${start}" data-values="${counts}" data-unit="${unit}" viewBox="0 0 740 120" role="img" aria-label="${name}, ${date(start)} to ${date(end)}, ${summary}">${months}${paths.map((d, i) => (d ? `<path class="l${i}" d="${d}"/>` : "")).join("")}</svg></div><small>${summary}</small> ${link(url, name)}</div>`;
+  const tokens = fs
+    .readFileSync("theme.css", "utf8")
+    .match(/:root[^{}]*\{[^}]+\}/g);
+  const levels = ["raised", "low", "mid", "high", "accent"];
+  const file = name + ".svg";
+  put(
+    file,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 120">
+  <style>${tokens[0]} @media(prefers-color-scheme:light){${tokens[1].replace(/:root[^{]+/, ":root")}}
+  text{font:11px monospace;fill:var(--soft)}</style>
+  ${months}${paths.map((d, i) => (d ? `<path fill="var(--${levels[i]})" d="${d}"/>` : "")).join("")}</svg>`,
+  );
+  return `<div id="${name}" class="calendar" ${index ? "hidden" : ""}><div class="graph" tabindex="0" role="region" aria-label="${name} activity"><img width="740" height="120" src="/${file}" data-start="${start}" data-values="${counts}" data-unit="${unit}" alt="${name}, ${date(start)} to ${date(end)}, ${summary}"></div><small>${summary}</small> ${link(url, name)}</div>`;
 }
 const activity = charts.length
   ? `<section><div class="bar"><h2>Activity</h2><div class="switch">${charts.map(([name], i) => `<button aria-pressed="${!i}" aria-controls="${name}">${name}</button>`).join("")}</div></div>${charts.map(heat).join("")}</section>`
@@ -172,7 +184,7 @@ const oss = gh.prs?.length
 function project(v) {
   return `<article id="${v.study || esc(v.repo || v.name.replaceAll(" ", "-"))}"><div class="bar"><h3>${esc(v.name)}</h3>${v.pushedAt ? "<small>" + date(v.pushedAt) + "</small>" : ""}</div>
 ${v.description && v.description.trim() !== "GitHub." ? "<p>" + esc(v.description) + "</p>" : ""}<div>${chips(v.tags)}</div>
-<div class="actions">${v.study ? '<a href="/' + v.study + '.html">Case study →</a>' : ""}${link(v.demo, "Demo")}${link(v.url, "Code")}${v.image ? '<button data-preview="' + v.image + '.png">Preview</button>' : ""}</div></article>`;
+<div class="actions">${v.study ? '<a href="/' + v.study + '.html">Case study</a>' : ""}${link(v.demo, "Demo")}${link(v.url, "Code")}${v.image ? '<button data-preview="' + v.image + '.png">Preview</button>' : ""}</div></article>`;
 }
 const projects = `<section><h2>Selected projects</h2><div class="projects">${all.map(project).join("")}</div>${link(git + "?tab=repositories", "All repositories")}</section>`;
 const experience = `<section><h2>Experience &amp; recognition</h2>${p.experience.map((e) => `<article class="event"><h3>${esc(e.name)}</h3><small>${esc(e.role)} ${e.date ? esc(e.date) : ""}</small><p>${esc(e.description)}</p></article>`).join("")}<h3>Beyond code</h3><p>${esc(p.beyond)}</p></section>`;

@@ -41,7 +41,7 @@ for (const btn of document.querySelectorAll("[data-preview]"))
     img.src = btn.dataset.preview;
     modal.showModal();
   };
-for (const graph of document.querySelectorAll(".graph svg")) {
+for (const graph of document.querySelectorAll(".graph img")) {
   const data = graph.dataset,
     values = data.values.split(",");
   graph.addEventListener("pointermove", (event) => {
