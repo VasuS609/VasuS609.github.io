@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:0;background:#090e1c;color:#f8f6f2;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.wrap,nav{width:min(1120px,86%);margin:auto}
+header{background:#0b1020;border-bottom:1px solid #ffffff14}
+nav,.actions,.heading,footer,.clock{display:flex;align-items:center;gap:30px}
+nav{height:78px}
+.brand{margin-right:auto;display:flex}
+a{color:inherit;text-decoration:none;font-size:15px;font-weight:600}
+a:hover,span,small,.email{color:#ffab76}
+.resume,.button{border:1px solid #ffffff50;border-radius:8px;padding:9px 18px}
+.hero{background:linear-gradient(90deg,#090e1cf5 4%,#090e1cda 28%,transparent 62%),url(dusk.png) center bottom/100% 100% no-repeat;image-rendering:pixelated;display:flex;min-height:clamp(545px,45.7vw,820px);padding:48px 0 74px}
+.clock,small{font:600 13px Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.clock{gap:4px;color:#ccd1e1}
+i{background:#7fe3b0;width:8px;height:8px;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #76ffba77}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(72px,7.55vw,116px);letter-spacing:-.075em;line-height:1.12;margin:18px 0 8px}
+strong{font-size:clamp(24px,2.15vw,34px);letter-spacing:-.04em;font-weight:500}
+p{color:#b9c1d2;margin:12px 0 21px}
+.hero p{font-size:18px;max-width:min(450px,42vw);color:#c9cedc;margin-bottom:30px}
+.button{background:#ffab76;color:#131421;border:none;padding:13px 23px}
+.button:hover{color:#090e1c;background:#ffc49f}
+.block{padding:68px 0;border-bottom:1px solid #293044}
+#work{padding-top:38px}
+h2{font-size:clamp(31px,3vw,44px);letter-spacing:-.05em;line-height:1.2}
+.heading,footer{justify-content:space-between;margin-bottom:32px}
+.heading a,footer{color:#bac2d6}
+.grid,.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+article{background:#111829;border:1px solid #263045;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:linear-gradient(135deg,#7277ba,#393756);padding:7% 7% 0;aspect-ratio:2;overflow:hidden}
+article:nth-child(2) .shot{background:linear-gradient(135deg,#efaa87,#a75170)}
+article:nth-child(3) .shot{background:linear-gradient(135deg,#74b7ba,#395878)}
+article:nth-child(4) .shot{background:linear-gradient(135deg,#f3bb6c,#ba684a)}
+.shot img{width:100%;border-radius:7px;box-shadow:0 4px 26px #0004}
+.copy{padding:28px;display:flex;flex:1;flex-direction:column}
+.copy .actions{margin-top:auto}
+h3{font-size:26px;letter-spacing:-.04em;margin-top:8px}
+.split{grid-template-columns:1fr 2fr}
+.split p:first-child{margin-top:0}
+.split h3{margin-top:34px}
+.email{font-size:clamp(19px,3vw,32px);letter-spacing:-.04em;display:inline-block;margin-bottom:16px}
+footer.wrap{padding:30px 0;font-size:14px}
+@media(max-width:800px){
+nav{height:68px;gap:4vw}
+nav a,.heading a{font-size:13px}
+.brand img{width:32px}
+.resume{padding:6px 8px}
+.wrap,nav{width:90%}
+.hero{background:linear-gradient(#0b1020 15%,transparent 49%) bottom/100% 66vw no-repeat,url(dusk.png) 88% bottom/145% auto no-repeat,#0b1020;padding:52px 0 54vw;min-height:0}
+.hero p{max-width:460px;font-size:16px}
+h1{font-size:clamp(48px,14vw,84px)}
+.grid,.split{grid-template-columns:1fr}
+.block{padding:44px 0}
+.heading{gap:8px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:26px}
+.copy{padding:22px}
+.actions{gap:20px}
+}
+@media(max-width:380px){nav{gap:10px}.heading a{font-size:12px}h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
