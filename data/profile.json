@@ -1,0 +1,151 @@
+{
+  "name": "Vasu Sahu",
+  "title": "Full-stack developer",
+  "location": "India",
+  "education": "RGPV-affiliated university",
+  "bio": "I’m a computer science student at an RGPV-affiliated university, graduating in 2028. I build web apps and practice competitive programming.",
+  "availability": {
+    "enabled": false,
+    "text": ""
+  },
+  "analytics": {
+    "enabled": false,
+    "domain": ""
+  },
+  "site": "https://vasus609.github.io",
+  "email": "vasusahu4008@gmail.com",
+  "github": "VasuS609",
+  "leetcode": "VasuS609",
+  "codeforces": "Vasu.609",
+  "links": {
+    "LinkedIn": "https://www.linkedin.com/in/vasusahu20/",
+    "X": "https://x.com/_Vasu_609"
+  },
+  "resume": "https://drive.google.com/file/d/1jzOCiD5L4mxCy_pYYPlYgTFfOXUaxM9T/view?usp=sharing",
+  "stack": {
+    "Languages": [
+      "C++",
+      "Python",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "Frontend": [
+      "React",
+      "Next.js"
+    ],
+    "Backend & data": [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "Tools": [
+      "Git",
+      "Docker"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Practice Tracker",
+      "repo": "Competitive-Programming-Analytics-Platform",
+      "description": "I track daily goals, rating changes and submissions across Codeforces, LeetCode and GitHub.",
+      "image": "cp-tracker",
+      "study": "practice-tracker",
+      "details": {
+        "problem": "I wanted one place to compare daily practice across three platforms.",
+        "flow": [
+          "Next.js",
+          "Express",
+          "Profile APIs"
+        ],
+        "stack": [
+          "Next.js",
+          "Express",
+          "TypeScript"
+        ],
+        "challenge": "I needed to connect handles from three services while keeping preferences in the browser.",
+        "decision": "I store handles and preferences in the browser. They stay on that browser when I switch devices.",
+        "result": "I can review daily goals, contest history and problems to revisit.",
+        "next": "TODO: describe what you would improve.",
+        "todo": "TODO: explain the trade-off behind local preferences."
+      }
+    },
+    {
+      "name": "Zenora AI",
+      "repo": "Zenora",
+      "description": "I built a study companion that asks follow-up questions and makes quizzes.",
+      "demo": "https://zenoraai.vercel.app/",
+      "image": "zenora",
+      "study": "zenora",
+      "details": {
+        "problem": "I wanted to check whether I could explain a topic after reading about it.",
+        "flow": [
+          "React",
+          "Express",
+          "Gemini"
+        ],
+        "stack": [
+          "React",
+          "Node.js",
+          "Express",
+          "Gemini"
+        ],
+        "challenge": "I needed to turn an open-ended explanation into useful feedback.",
+        "decision": "I ask for an explanation before giving feedback. Each session needs five written answers.",
+        "result": "I can answer five progressive questions and review feedback on my explanations.",
+        "next": "TODO: describe your next improvement.",
+        "todo": "TODO: explain why you chose a five-question session."
+      }
+    },
+    {
+      "name": "AI Assistant",
+      "repo": "AI-Assistant",
+      "description": "I built a Python chat client for the terminal using the OpenAI API."
+    },
+    {
+      "name": "Vaxh AI",
+      "repo": null,
+      "description": "I built a voice-enabled planner for tasks and notes, published as Aura AI.",
+      "demo": "https://aura-ai-phi-steel.vercel.app/",
+      "tags": [
+        "Next.js",
+        "Zustand",
+        "Firebase"
+      ]
+    },
+    {
+      "name": "DataTable",
+      "repo": "DataTable",
+      "description": "I built a paginated artwork table that remembers selections across pages.",
+      "demo": "https://assignment-clx.pages.dev/",
+      "image": "table-sample"
+    },
+    {
+      "name": "Sweets",
+      "repo": "Sweets",
+      "description": "I made a personality quiz that matches you with a Diwali sweet.",
+      "demo": "https://sweets-personality-quiz.vercel.app/",
+      "image": "sweets"
+    }
+  ],
+  "summaries": {
+    "AOSSIE-Org/PictoPy#1116": "I made the gallery adapt to the sidebar and saved its state between visits.",
+    "Openpanel-dev/openpanel#691": "I fixed an overlap that hid the trial banner behind the chat panel.",
+    "pranavshinde369/feelio#5": "I worked on a frontend issue.",
+    "pranavshinde369/feelio#4": "I worked on both the frontend and backend."
+  },
+  "experience": [
+    {
+      "name": "Yash Mor Academy",
+      "role": "Graphic designer",
+      "description": "I worked with Maj Gen (Dr.) Yash Mor on presentations, publications and YouTube content."
+    },
+    {
+      "name": "National Cadet Corps",
+      "role": "State-level gold · IGC-1",
+      "description": "I won gold in Service Subjects and represented my group at the 2025 All India Nau Sainik Camp."
+    }
+  ],
+  "beyond": "I read books, solve math problems and write blog posts.",
+  "posts": []
+}

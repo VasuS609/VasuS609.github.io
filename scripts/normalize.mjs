@@ -1,0 +1,27 @@
+import {z} from 'zod'
+const n=z.number().int().nonnegative(),s=z.string().min(1)
+export function lc(data){
+const {matchedUser:u,userContestRanking:rank,recentAcSubmissionList:recent}=z.object({
+matchedUser:z.object({submitStats:z.object({acSubmissionNum:z.array(z.object({difficulty:s,count:n}))}),submissionCalendar:s,badges:z.array(z.object({name:s}))}),
+userContestRanking:z.object({rating:z.number(),globalRanking:n,attendedContestsCount:n}).nullable(),
+recentAcSubmissionList:z.array(z.object({title:s,titleSlug:s,timestamp:s}))
+}).parse(data)
+const counts=Object.fromEntries(u.submitStats.acSubmissionNum.map(v=>[v.difficulty,v.count]))
+const solved=z.object({All:n,Easy:n,Medium:n,Hard:n}).parse(counts)
+const calendar=z.record(z.string().regex(/^\d+$/),n).parse(JSON.parse(u.submissionCalendar))
+return {solved,rank,recent,badges:u.badges,days:Object.entries(calendar).map(([t,count])=>[new Date(+t*1000).toISOString().slice(0,10),count])}
+}
+export function cf(user,ratings){
+const info=z.object({status:z.literal('OK'),result:z.tuple([z.object({handle:s,rating:n.optional(),maxRating:n.optional()})])}).parse(user)
+const history=z.object({status:z.literal('OK'),result:z.array(z.object({contestId:n,newRating:n,ratingUpdateTimeSeconds:n}))}).parse(ratings)
+return {...info.result[0],history:history.result}
+}
+export function github(user,nodes){
+const c=user.contributionsCollection.contributionCalendar
+const prs=z.array(z.object({title:s,number:n,mergedAt:z.string().datetime(),repository:z.object({nameWithOwner:s}),url:z.string().url(),bodyText:z.string()})).parse(nodes)
+return {login:s.parse(user.login),name:user.name,url:user.url,total:n.parse(c.totalContributions),
+days:c.weeks.flatMap(w=>w.contributionDays.map(d=>[s.parse(d.date),n.parse(d.contributionCount)])),
+prs:prs.map(p=>({repo:p.repository.nameWithOwner,title:p.title,number:p.number,date:p.mergedAt,url:p.url,summary:p.bodyText.split('\n').map(l=>l.trim()).find(l=>/^[A-Za-z].{20}/.test(l))?.slice(0,145)})).sort((a,b)=>b.date.localeCompare(a.date))}
+}
+export const unique=items=>[...new Map(items.map(p=>[(p.repo||p.name).toLowerCase(),p]).reverse()).values()].reverse()
+
