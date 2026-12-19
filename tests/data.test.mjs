@@ -39,7 +39,7 @@ test("Codeforces groups UTC submissions and handles overlap and cutoff", async (
     submissionDays(async () => ({ status: "FAILED" }), "1970-01-02"),
   );
 });
-test("GitHub groups only supplied merged results and flattens calendar", () => {
+test("GitHub keeps only organization PRs, issues and linked issue references", () => {
   const user = {
     login: "dev",
     contributionsCollection: {
@@ -51,16 +51,47 @@ test("GitHub groups only supplied merged results and flattens calendar", () => {
       },
     },
   };
-  const result = github(user, [
-    {
-      title: "Test",
-      number: 2,
-      repository: { nameWithOwner: "a/b" },
-      mergedAt: "2026-01-01T00:00:00Z",
-      url: "https://github.com/a/b/pull/2",
-      bodyText: "",
+  const org = { nameWithOwner: "a/b", owner: { __typename: "Organization" } };
+  const personal = { nameWithOwner: "dev/b", owner: { __typename: "User" } };
+  const pr = {
+    __typename: "PullRequest",
+    state: "MERGED",
+    createdAt: "2026-01-01T00:00:00Z",
+    title: "Test",
+    number: 2,
+    repository: org,
+    mergedAt: "2026-01-01T00:00:00Z",
+    url: "https://github.com/a/b/pull/2",
+    bodyText: "",
+    closingIssuesReferences: {
+      nodes: [
+        { number: 1, url: "https://github.com/a/b/issues/1", repository: org },
+        {
+          number: 9,
+          url: "https://github.com/dev/b/issues/9",
+          repository: personal,
+        },
+      ],
     },
+  };
+  const issue = {
+    ...pr,
+    __typename: "Issue",
+    number: 1,
+    url: "https://github.com/a/b/issues/1",
+  };
+  const result = github(user, [
+    pr,
+    issue,
+    { ...pr, repository: personal },
+    { ...issue, repository: personal },
   ]);
+  assert.equal(result.prs.length, 1);
+  assert.equal(result.issues.length, 1);
+  assert.deepEqual(
+    result.prs[0].related.map((i) => i.number),
+    [1],
+  );
   assert.equal(result.prs[0].repo, "a/b");
   assert.deepEqual(result.days, [["2026-01-01", 2]]);
 });

@@ -30,11 +30,11 @@
     ],
     [
       "2025-12-20",
-      2
+      1
     ],
     [
       "2025-12-21",
-      3
+      4
     ],
     [
       "2025-12-22",
@@ -82,11 +82,11 @@
     ],
     [
       "2026-01-02",
-      5
+      4
     ],
     [
       "2026-01-03",
-      7
+      8
     ],
     [
       "2026-01-04",
@@ -466,11 +466,11 @@
     ],
     [
       "2026-04-08",
-      1
+      0
     ],
     [
       "2026-04-09",
-      3
+      4
     ],
     [
       "2026-04-10",
@@ -806,11 +806,11 @@
     ],
     [
       "2026-07-02",
-      1
+      0
     ],
     [
       "2026-07-03",
-      0
+      1
     ],
     [
       "2026-07-04",
@@ -1066,11 +1066,11 @@
     ],
     [
       "2026-09-05",
-      1
+      0
     ],
     [
       "2026-09-06",
-      4
+      5
     ],
     [
       "2026-09-07",
@@ -1166,11 +1166,11 @@
     ],
     [
       "2026-09-30",
-      2
+      1
     ],
     [
       "2026-10-01",
-      3
+      4
     ],
     [
       "2026-10-02",
@@ -1489,12 +1489,190 @@
       6
     ]
   ],
+  "issues": [
+    {
+      "repo": "Openpanel-dev/openpanel",
+      "title": "Missing upper bound on events_count causes UInt16 overflow",
+      "number": 696,
+      "date": "2026-12-02T16:13:10Z",
+      "state": "CLOSED",
+      "url": "https://github.com/Openpanel-dev/openpanel/issues/696"
+    },
+    {
+      "repo": "Openpanel-dev/openpanel",
+      "title": "Free trial banner overlaps the AI Chat sidebar",
+      "number": 690,
+      "date": "2026-11-30T10:35:32Z",
+      "state": "CLOSED",
+      "url": "https://github.com/Openpanel-dev/openpanel/issues/690"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy-Website",
+      "title": "[BUG]: Logo Navigation and Text Shadow",
+      "number": 15,
+      "date": "2026-03-02T22:29:28Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy-Website/issues/15"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy-Website",
+      "title": "[BUG]: Gallery Features Cards Overflow and Time Delay",
+      "number": 13,
+      "date": "2026-03-02T14:55:56Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy-Website/issues/13"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: chore: Add YouTube social link to README.md",
+      "number": 1190,
+      "date": "2026-02-21T13:11:07Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1190"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: Cluster Management System - Create Clusters & Assign Images",
+      "number": 1185,
+      "date": "2026-02-20T02:05:01Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1185"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG:  Configuration: Replace hardcoded ports/URLs with environment variables",
+      "number": 1134,
+      "date": "2026-02-02T20:33:47Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1134"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG: Type Safety: Replace `any` types with proper TypeScript types",
+      "number": 1133,
+      "date": "2026-02-02T20:28:23Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1133"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG: HTTP requests fail - missing `tauri-plugin-http` in Tauri v2",
+      "number": 1087,
+      "date": "2026-01-27T08:35:55Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1087"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: Support drag-and-drop folder to add it to library (like Obsidian / Lightroom)",
+      "number": 944,
+      "date": "2026-01-05T00:57:38Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/944"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: Add toggle button to collapse sidebar and give more space for photos",
+      "number": 942,
+      "date": "2026-01-05T00:41:09Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/942"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "DX Improvement: No single command to run backend + frontend (onboarding friction)",
+      "number": 837,
+      "date": "2025-12-24T11:36:01Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/837"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: Add real-time scan progress via SSE to prevent UI freeze during large photo processing",
+      "number": 811,
+      "date": "2025-12-20T16:33:10Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/811"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Feat: Bulk AI Tagging & Progress Tracking for Folder Management",
+      "number": 725,
+      "date": "2025-12-12T21:57:21Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/725"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Logging:  InterceptHandler preserves exc_info and stack_info (should be cleared before formatting)",
+      "number": 708,
+      "date": "2025-12-10T14:29:27Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/708"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG: Navigating back from person view shows incorrect gallery images",
+      "number": 706,
+      "date": "2025-12-10T13:27:29Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/706"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG: Face cluster API returns metadata as JSON string instead of object",
+      "number": 705,
+      "date": "2025-12-10T13:10:20Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/705"
+    },
+    {
+      "repo": "AOSSIE-Org/Agora-Blockchain",
+      "title": "[Enhancement]:  Code Quality: Remove Debug Console Statements from Production Code",
+      "number": 174,
+      "date": "2025-10-07T21:44:16Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/Agora-Blockchain/issues/174"
+    },
+    {
+      "repo": "AOSSIE-Org/Resonate-Backend",
+      "title": "Critical: Sensitive Credentials Exposed in appwrite.json",
+      "number": 101,
+      "date": "2025-10-04T19:09:53Z",
+      "state": "OPEN",
+      "url": "https://github.com/AOSSIE-Org/Resonate-Backend/issues/101"
+    },
+    {
+      "repo": "AOSSIE-Org/Resonate-Backend",
+      "title": "[Security] - Cryptographically Insecure OTP Generation Using Math.random()",
+      "number": 100,
+      "date": "2025-10-04T19:02:50Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/Resonate-Backend/issues/100"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "BUG:Typo in filename: image_metatdata.py should be image_metadata.py",
+      "number": 557,
+      "date": "2025-10-02T20:17:02Z",
+      "state": "CLOSED",
+      "url": "https://github.com/AOSSIE-Org/PictoPy/issues/557"
+    }
+  ],
   "prs": [
     {
       "repo": "AOSSIE-Org/PictoPy",
       "title": "feat: Add collapsible sidebar with persistent state and responsive grid",
       "number": 1116,
       "date": "2026-12-18T09:52:14Z",
+      "state": "MERGED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/PictoPy",
+          "number": 942,
+          "url": "https://github.com/AOSSIE-Org/PictoPy/issues/942"
+        }
+      ],
       "url": "https://github.com/AOSSIE-Org/PictoPy/pull/1116",
       "summary": "Toggle button in sidebar footer with smooth rotation animation"
     },
@@ -1503,57 +1681,196 @@
       "title": "fix(dashboard): keep the free trial banner above AI Chat",
       "number": 691,
       "date": "2026-12-15T10:41:24Z",
+      "state": "MERGED",
+      "related": [
+        {
+          "repo": "Openpanel-dev/openpanel",
+          "number": 690,
+          "url": "https://github.com/Openpanel-dev/openpanel/issues/690"
+        }
+      ],
       "url": "https://github.com/Openpanel-dev/openpanel/pull/691",
       "summary": "The AI Chat sidebar could cover the free trial banner and its Upgrade button. Chat now starts below the banner and fills the rest of"
     },
     {
-      "repo": "pranavshinde369/feelio",
-      "title": "fix: frontned issue",
-      "number": 5,
-      "date": "2026-01-18T15:21:20Z",
-      "url": "https://github.com/pranavshinde369/feelio/pull/5"
+      "repo": "AOSSIE-Org/PictoPy-Website",
+      "title": "fix: Gallery Features overflow and hover delay",
+      "number": 14,
+      "date": "2026-03-02T22:18:53Z",
+      "state": "CLOSED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/PictoPy-Website",
+          "number": 13,
+          "url": "https://github.com/AOSSIE-Org/PictoPy-Website/issues/13"
+        }
+      ],
+      "url": "https://github.com/AOSSIE-Org/PictoPy-Website/pull/14",
+      "summary": "Small UX polish focused on the How It Works gallery section: quicker hover response, cleaner text behavior, and more stable responsive layout."
     },
     {
-      "repo": "pranavshinde369/feelio",
-      "title": "fix frontend and backend",
-      "number": 4,
-      "date": "2026-01-18T13:49:40Z",
-      "url": "https://github.com/pranavshinde369/feelio/pull/4"
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "docs: update README social links ",
+      "number": 1197,
+      "date": "2026-02-26T11:03:22Z",
+      "state": "CLOSED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/PictoPy",
+          "number": 1190,
+          "url": "https://github.com/AOSSIE-Org/PictoPy/issues/1190"
+        }
+      ],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/1197",
+      "summary": "This PR improves the project README to make it more clear, complete, and welcoming for new contributors and users."
     },
     {
-      "repo": "pranavshinde369/feelio",
-      "title": "Fix: synchronized frontend and backend",
-      "number": 3,
-      "date": "2026-01-18T13:10:27Z",
-      "url": "https://github.com/pranavshinde369/feelio/pull/3"
+      "repo": "code100x/cms",
+      "title": "Fix/auth type safety",
+      "number": 1909,
+      "date": "2026-01-16T09:19:33Z",
+      "state": "OPEN",
+      "related": [],
+      "url": "https://github.com/code100x/cms/pull/1909",
+      "summary": "The validateUser function in src/lib/auth.ts uses as any when returning API responses, completely bypassing TypeScript's type checking:"
     },
     {
-      "repo": "pranavshinde369/feelio",
-      "title": "fix/ frontend-updated",
-      "number": 2,
-      "date": "2026-01-18T11:46:30Z",
-      "url": "https://github.com/pranavshinde369/feelio/pull/2"
+      "repo": "stagewise-io/stagewise",
+      "title": "chore: fix windows compatibility and toolbar build orchestration",
+      "number": 741,
+      "date": "2025-12-22T22:48:20Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/stagewise-io/stagewise/pull/741",
+      "summary": "I've standardised the build scripts for cross-platform support and resolved the fatal TypeScript declaration errors in the toolbar packages."
     },
     {
-      "repo": "pranavshinde369/feelio",
-      "title": "Fix/production ready",
-      "number": 1,
-      "date": "2026-01-18T09:49:13Z",
-      "url": "https://github.com/pranavshinde369/feelio/pull/1"
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "fix(logging): prevent infinite recursion in InterceptHandler  fixes:#708",
+      "number": 792,
+      "date": "2025-12-17T15:24:38Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/792",
+      "summary": "This PR fixes a RecursionError that occurs when Uvicorn (or other stdlib loggers) emit logs, and the InterceptHandler tries to re-log them."
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "fix(navbar): complete tooltips, SPA nav, and error handling (#785)",
+      "number": 789,
+      "date": "2025-12-16T19:32:45Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/789",
+      "summary": "This PR addresses multiple high-priority UX and reliability issues identified by CodeRabbit in #785."
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "feat(folder-ui): add bulk AI tagging controls, smart sorting, and pro…",
+      "number": 787,
+      "date": "2025-12-16T00:15:42Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/787",
+      "summary": "Managing AI tagging for multiple folders was tedious:"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Bug Fix: Prevent PersonImages from polluting global image state",
+      "number": 713,
+      "date": "2025-12-11T12:04:34Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/713",
+      "summary": "PersonImages component was overwriting global Redux image state, causing the Home page gallery to display only the last viewed person's images in"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": "Fix: Return metadata as dict instead of string in db_get_images_by_cluster_id",
+      "number": 707,
+      "date": "2025-12-10T14:17:03Z",
+      "state": "CLOSED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/PictoPy",
+          "number": 705,
+          "url": "https://github.com/AOSSIE-Org/PictoPy/issues/705"
+        }
+      ],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/707",
+      "summary": "What does this PR do?"
+    },
+    {
+      "repo": "AOSSIE-Org/PictoPy",
+      "title": " add automatic port detection for Tauri dev server",
+      "number": 695,
+      "date": "2025-12-08T14:48:04Z",
+      "state": "CLOSED",
+      "related": [],
+      "url": "https://github.com/AOSSIE-Org/PictoPy/pull/695",
+      "summary": "Added tauri-dev-auto-port.js for dynamic port selection"
+    },
+    {
+      "repo": "AOSSIE-Org/Resonate-Backend",
+      "title": "Add email (OTP) credentials setup to init scripts",
+      "number": 112,
+      "date": "2025-10-22T17:26:26Z",
+      "state": "CLOSED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/Resonate-Backend",
+          "number": 117,
+          "url": "https://github.com/AOSSIE-Org/Resonate-Backend/issues/117"
+        }
+      ],
+      "url": "https://github.com/AOSSIE-Org/Resonate-Backend/pull/112",
+      "summary": "Added email setup section in init.sh and init.ps1, and Added prompts for sender email and app password during initialization."
     },
     {
       "repo": "AOSSIE-Org/Resonate-Backend",
       "title": "fix: replace Math.random() with crypto.randomInt() for secure OTP gen…",
       "number": 104,
       "date": "2025-10-06T09:44:24Z",
+      "state": "MERGED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/Resonate-Backend",
+          "number": 100,
+          "url": "https://github.com/AOSSIE-Org/Resonate-Backend/issues/100"
+        }
+      ],
       "url": "https://github.com/AOSSIE-Org/Resonate-Backend/pull/104",
       "summary": "Replaces Math.random() with crypto.randomInt() for cryptographically secure OTP generation."
+    },
+    {
+      "repo": "AOSSIE-Org/Resonate-Backend",
+      "title": "Update/readme.md and .gitignore",
+      "number": 105,
+      "date": "2025-10-06T09:40:14Z",
+      "state": "CLOSED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/Resonate-Backend",
+          "number": 101,
+          "url": "https://github.com/AOSSIE-Org/Resonate-Backend/issues/101"
+        }
+      ],
+      "url": "https://github.com/AOSSIE-Org/Resonate-Backend/pull/105",
+      "summary": "This PR updates the backend documentation and configuration files to clarify setup and enhance security. - Fixes #101"
     },
     {
       "repo": "AOSSIE-Org/PictoPy",
       "title": "Fix typo in image metadata utility filename",
       "number": 559,
       "date": "2025-10-03T10:40:34Z",
+      "state": "MERGED",
+      "related": [
+        {
+          "repo": "AOSSIE-Org/PictoPy",
+          "number": 557,
+          "url": "https://github.com/AOSSIE-Org/PictoPy/issues/557"
+        }
+      ],
       "url": "https://github.com/AOSSIE-Org/PictoPy/pull/559",
       "summary": "Renamed image_metatdata.py to image_metadata.py to match documentation and prevent future import errors."
     }

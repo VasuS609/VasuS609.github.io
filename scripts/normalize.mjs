@@ -97,18 +97,43 @@ export function cf(user, ratings) {
 }
 export function github(user, nodes) {
   const c = user.contributionsCollection.contributionCalendar;
-  const prs = z
+  const repository = z.object({
+    nameWithOwner: s,
+    owner: z.object({ __typename: s }),
+  });
+  const entries = z
     .array(
       z.object({
         title: s,
         number: n,
-        mergedAt: z.string().datetime(),
-        repository: z.object({ nameWithOwner: s }),
+        __typename: z.enum(["PullRequest", "Issue"]),
+        state: s,
+        createdAt: z.string().datetime(),
+        mergedAt: z.string().datetime().nullish(),
+        repository,
         url: z.string().url(),
-        bodyText: z.string(),
+        bodyText: z.string().optional(),
+        closingIssuesReferences: z
+          .object({
+            nodes: z.array(
+              z.object({ number: n, url: z.string().url(), repository }),
+            ),
+          })
+          .optional(),
       }),
     )
-    .parse(nodes);
+    .parse(nodes)
+    .filter((x) => x.repository.owner.__typename === "Organization");
+  const issues = entries
+    .filter((x) => x.__typename === "Issue")
+    .map((x) => ({
+      repo: x.repository.nameWithOwner,
+      title: x.title.trim(),
+      number: x.number,
+      date: x.createdAt,
+      state: x.state,
+      url: x.url,
+    }));
   return {
     login: s.parse(user.login),
     name: user.name,
@@ -120,15 +145,25 @@ export function github(user, nodes) {
         n.parse(d.contributionCount),
       ]),
     ),
-    prs: prs
+    issues,
+    prs: entries
+      .filter((x) => x.__typename === "PullRequest")
       .map((p) => ({
         repo: p.repository.nameWithOwner,
         title: p.title,
         number: p.number,
-        date: p.mergedAt,
+        date: p.mergedAt || p.createdAt,
+        state: p.state,
+        related: (p.closingIssuesReferences?.nodes || [])
+          .filter((x) => x.repository.owner.__typename === "Organization")
+          .map((x) => ({
+            repo: x.repository.nameWithOwner,
+            number: x.number,
+            url: x.url,
+          })),
         url: p.url,
         summary: p.bodyText
-          .split("\n")
+          ?.split("\n")
           .map((l) => l.trim())
           .find((l) => /^[A-Za-z].{20}/.test(l))
           ?.slice(0, 145),

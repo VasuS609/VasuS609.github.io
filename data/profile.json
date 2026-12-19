@@ -13,7 +13,7 @@
     "domain": ""
   },
   "site": "https://vasus609.github.io",
-  "email": "vasusahu4008@gmail.com",
+  "email": "vasusahu.work@gmail.com",
   "github": "VasuS609",
   "leetcode": "VasuS609",
   "codeforces": "Vasu.609",
@@ -21,7 +21,7 @@
     "LinkedIn": "https://www.linkedin.com/in/vasusahu20/",
     "X": "https://x.com/_Vasu_609"
   },
-  "resume": "https://drive.google.com/file/d/1jzOCiD5L4mxCy_pYYPlYgTFfOXUaxM9T/view?usp=sharing",
+  "resume": "https://drive.google.com/file/d/1jzOCiD5L4mxCy_pYYPlYgTFfOXUaxM9T/view",
   "stack": {
     "Languages": [
       "C++",
@@ -159,9 +159,7 @@
   ],
   "summaries": {
     "AOSSIE-Org/PictoPy#1116": "I made the gallery adapt to the sidebar and saved its state between visits.",
-    "Openpanel-dev/openpanel#691": "I fixed an overlap that hid the trial banner behind the chat panel.",
-    "pranavshinde369/feelio#5": "I worked on a frontend issue.",
-    "pranavshinde369/feelio#4": "I worked on both the frontend and backend."
+    "Openpanel-dev/openpanel#691": "I fixed an overlap that hid the trial banner behind the chat panel."
   },
   "experience": [
     {

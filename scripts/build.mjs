@@ -20,7 +20,7 @@ const esc = (v) =>
     .replaceAll('"', "&quot;");
 const link = (url, label) =>
   /^https:\/\//.test(url)
-    ? `<a href="${esc(url)}">${esc(label)} <span class="external" aria-hidden="true"></span></a>`
+    ? `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} <span class="external" aria-hidden="true"></span></a>`
     : "";
 const date = (d) =>
   new Date(d).toLocaleDateString("en-GB", {
@@ -32,7 +32,8 @@ const date = (d) =>
 const git = "https://github.com/" + p.github,
   leet = "https://leetcode.com/u/" + p.leetcode + "/",
   forces = "https://codeforces.com/profile/" + p.codeforces;
-const links = { GitHub: git, ...p.links };
+const links = { GitHub: git, Codeforces: forces, LeetCode: leet, ...p.links };
+const merged = gh.prs.filter((pr) => pr.state === "MERGED");
 const all = unique([
   ...p.projects,
   ...catalog.map((r) => ({ name: r.repo, repo: r.repo })),
@@ -68,7 +69,7 @@ const updated = Object.values(meta)
   .at(-1);
 const theme = `<select aria-label="Color theme" id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select>`;
 const top = `<header><div><small>${p.location} · <time id="ist">IST</time></small>${theme}</div></header>`;
-const footer = `<footer><a href="mailto:${p.email}">${p.email}</a><small>${updated ? "Data refreshed " + date(updated) : ""}</small><a href="/resume.html">Print résumé</a><a href="#top">Back to top</a></footer>`;
+const footer = `<footer><a target="_blank" rel="noopener noreferrer" href="mailto:${p.email}">${p.email}</a><small>${updated ? "Data refreshed " + date(updated) : ""}</small><a target="_blank" rel="noopener noreferrer" href="/resume.html">Print résumé</a><a href="#top">Back to top</a></footer>`;
 const pages = [];
 function page(path, label, body) {
   const title = esc(p.name + " — " + label),
@@ -83,13 +84,13 @@ function page(path, label, body) {
 <link rel="canonical" href="${url}"><link rel="icon" href="/avatar.jpg">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(p.bio)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${p.site}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:image" content="${p.site}/og.png">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, jobTitle: p.title, url: p.site, sameAs: [...Object.values(links), leet, forces], alumniOf: { "@type": "EducationalOrganization", name: p.education } })}</script>
-<link rel="preload" href="/fonts/mono.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/layout.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: p.name, jobTitle: p.title, url: p.site, sameAs: Object.values(links), alumniOf: { "@type": "EducationalOrganization", name: p.education } })}</script>
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/layout.css">
 <script defer src="/ui.js"></script>${p.analytics.enabled ? '<script defer data-domain="' + esc(p.analytics.domain) + '" src="https://plausible.io/js/script.js"></script>' : ""}</head>
-<body id="top"><a href="#main" class="skip">Skip to content</a>${top}<main id="main">${path ? '<a href="/" class="back">← Portfolio</a>' : ""}${body}</main>${footer}</body></html>`,
+<body id="top"><a href="#main" class="skip">Skip to content</a>${top}<main id="main">${path ? '<a target="_blank" rel="noopener noreferrer" href="/" class="back">← Portfolio</a>' : ""}${body}</main>${footer}</body></html>`,
   );
 }
-const nav = `<nav><a download="Vasu-Sahu.pdf" href="/resume.pdf" class="button primary">Résumé</a><button id="email" data-email="${p.email}">Copy email</button>${Object.entries(
+const nav = `<nav><a target="_blank" rel="noopener noreferrer" href="${esc(p.resume)}" class="button primary">Résumé</a><button id="email" data-email="${p.email}">Copy email</button>${Object.entries(
   links,
 )
   .map(([k, v]) => link(v, k))
@@ -98,9 +99,9 @@ const hero = `<div class="identity"><img src="/avatar.jpg" width="86" height="86
 function tile(key, url, name, value, sub) {
   if (value == null) return "";
   const day = meta[key].fetchedAt;
-  return `<a class="tile" href="${url}" data-date="${day}" title="Updated ${date(day)}"><span>${name}</span><strong>${value}</strong><small>${sub}</small></a>`;
+  return `<a target="_blank" rel="noopener noreferrer" class="tile" href="${url}" data-date="${day}" title="Updated ${date(day)}"><span>${name}</span><strong>${value}</strong><small>${sub}</small></a>`;
 }
-const stats = `<div class="stats">${tile("leetcode", leet, "LeetCode solved", lc.solved?.All, lc.solved ? `${lc.solved.Easy} E · ${lc.solved.Medium} M · ${lc.solved.Hard} H` : "")}${tile("leetcode", leet, "LeetCode rating", Math.round(lc.rank?.rating) || null, lc.rank?.attendedContestsCount + " contests")}${tile("codeforces", forces, "Codeforces", cf.rating, "Peak " + cf.maxRating)}${tile("github", git, "Merged PRs", gh.prs?.length, gh.total + " contributions")}</div>`;
+const stats = `<div class="stats">${tile("leetcode", leet, "LeetCode solved", lc.solved?.All, lc.solved ? `${lc.solved.Easy} E · ${lc.solved.Medium} M · ${lc.solved.Hard} H` : "")}${tile("leetcode", leet, "LeetCode rating", Math.round(lc.rank?.rating) || null, lc.rank?.attendedContestsCount + " contests")}${tile("codeforces", forces, "Codeforces", cf.rating, "Peak " + cf.maxRating)}${tile("github", "/contributions.html", "Merged PRs", merged.length, gh.total + " contributions")}</div>`;
 const note = Object.entries(meta)
   .filter(([, v]) => v.status !== "ok")
   .map(
@@ -164,28 +165,50 @@ const stack = `<section><h2>Tech stack</h2>${Object.entries(p.stack)
     ([k, a]) => `<div class="stack"><h3>${k}</h3><div>${chips(a)}</div></div>`,
   )
   .join("")}</section>`;
-const groups = Object.groupBy(gh.prs || [], (pr) => pr.repo);
-const oss = gh.prs?.length
-  ? `<section><h2>Open source</h2>${Object.entries(groups)
-      .slice(0, 5)
-      .map(
-        ([repo, list]) =>
-          `<article><div class="bar"><h3>${esc(repo)}</h3><small>${list.length} merged</small></div>${list
-            .slice(0, 2)
-            .map((pr) => {
-              const summary = p.summaries[repo + "#" + pr.number] || pr.summary;
-              return `<div class="pr">${link(pr.url, pr.title + " #" + pr.number)}<time>${date(pr.date)}</time></div>${summary ? "<p>" + esc(summary) + "</p>" : ""}`;
-            })
-            .join("")}</article>`,
-      )
-      .join(
-        "",
-      )}${link("https://github.com/pulls?q=is%3Apr+author%3A" + p.github + "+is%3Apublic", "All pull requests")}</section>`
-  : "";
+const issues = gh.issues || [];
+function entry(item, kind, featured = false) {
+  const related = (item.related || [])
+    .map((i) =>
+      link(i.url, (i.repo === item.repo ? "Issue" : i.repo) + " #" + i.number),
+    )
+    .join(" · ");
+  const summary = p.summaries[item.repo + "#" + item.number] || item.summary;
+  const status = item.state.toLowerCase();
+  return `<div class="record"><div class="pr">${link(item.url, kind + " #" + item.number + " · " + item.title)}<time datetime="${item.date}">${date(item.date)}</time></div>${featured && summary ? "<p>" + esc(summary) + "</p>" : ""}<div class="meta">${status}${related ? " · " + related : ""}</div></div>`;
+}
+const groups = Object.groupBy(merged, (pr) => pr.repo);
+const oss = `<section><h2>Open source</h2>${Object.entries(groups)
+  .map(
+    ([repo, items]) =>
+      `<article><div class="bar"><h3>${esc(repo)}</h3><small>${items.length} merged</small></div>${items
+        .slice(0, 2)
+        .map((pr) => entry(pr, "PR", true))
+        .join("")}</article>`,
+  )
+  .join(
+    "",
+  )}<a target="_blank" rel="noopener noreferrer" href="/contributions.html">All ${gh.prs.length} pull requests and ${issues.length} issues ↗</a></section>`;
+const work = Object.groupBy(
+  [...gh.prs, ...issues].sort((a, b) => b.date.localeCompare(a.date)),
+  (x) => x.repo,
+);
+page(
+  "contributions.html",
+  "Open source",
+  `<h1>Open source</h1><p class="bio">My pull requests and issues in GitHub organization repositories. Dates show when I opened an issue or pull request, or when a pull request merged.</p>${Object.entries(
+    work,
+  )
+    .map(
+      ([repo, list]) =>
+        `<section><h2>${esc(repo)}</h2>${list.map((item) => entry(item, item.related ? "PR" : "Issue")).join("")}</section>`,
+    )
+    .join("")}`,
+);
+
 function project(v) {
   return `<article id="${v.study || esc(v.repo || v.name.replaceAll(" ", "-"))}"><div class="bar"><h3>${esc(v.name)}</h3>${v.pushedAt ? "<small>" + date(v.pushedAt) + "</small>" : ""}</div>
 ${v.description && v.description.trim() !== "GitHub." ? "<p>" + esc(v.description) + "</p>" : ""}<div>${chips(v.tags)}</div>
-<div class="actions">${v.study ? '<a href="/' + v.study + '.html">Case study</a>' : ""}${link(v.demo, "Demo")}${link(v.url, "Code")}${v.image ? '<button data-preview="' + v.image + '.png">Preview</button>' : ""}</div></article>`;
+<div class="actions">${v.study ? '<a target="_blank" rel="noopener noreferrer" href="/' + v.study + '.html">Case study</a>' : ""}${link(v.demo, "Demo")}${link(v.url, "Code")}${v.image ? '<button data-preview="' + v.image + '.png">Preview</button>' : ""}</div></article>`;
 }
 const projects = `<section><h2>Selected projects</h2><div class="projects">${all.map(project).join("")}</div>${link(git + "?tab=repositories", "All repositories")}</section>`;
 const experience = `<section><h2>Experience &amp; recognition</h2>${p.experience.map((e) => `<article class="event"><h3>${esc(e.name)}</h3><small>${esc(e.role)} ${e.date ? esc(e.date) : ""}</small><p>${esc(e.description)}</p></article>`).join("")}<h3>Beyond code</h3><p>${esc(p.beyond)}</p></section>`;

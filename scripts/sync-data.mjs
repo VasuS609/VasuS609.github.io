@@ -42,30 +42,43 @@ async function request(url, query, variables) {
 async function getGit() {
   let cursor = null,
     user,
-    prs = [];
-  do {
-    const data = await request(
-      api + "/graphql",
-      `query($login:String!,$q:String!,$cursor:String){
+    nodes = [];
+  for (const kind of ["pr", "issue"]) {
+    do {
+      const data = await request(
+        api + "/graphql",
+        `query($login:String!,$q:String!,$cursor:String){
 user(login:$login){name login url contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}
-search(type:ISSUE,query:$q,first:100,after:$cursor){pageInfo{endCursor hasNextPage} nodes{...on PullRequest{title number bodyText mergedAt url repository{nameWithOwner}}}}}`,
-      {
-        login: profile.github,
-        q:
-          "is:pr is:public author:" +
-          profile.github +
-          " is:merged -user:" +
-          profile.github,
-        cursor,
-      },
-    );
-    user = data.user;
-    prs.push(...data.search.nodes);
-    cursor = data.search.pageInfo.hasNextPage
-      ? data.search.pageInfo.endCursor
-      : null;
-  } while (cursor);
-  return github(user, prs);
+search(type:ISSUE,query:$q,first:50,after:$cursor){
+  pageInfo{endCursor hasNextPage}
+  nodes{
+    __typename
+    ...on PullRequest{title number state bodyText createdAt mergedAt url repository{nameWithOwner owner{__typename}}
+      closingIssuesReferences(first:15){nodes{number url repository{nameWithOwner owner{__typename}}}}}
+    ...on Issue{title number state createdAt url repository{nameWithOwner owner{__typename}}}
+  }
+}}`,
+        {
+          login: profile.github,
+          q:
+            "is:" +
+            kind +
+            " is:public author:" +
+            profile.github +
+            " sort:created-desc",
+          cursor,
+        },
+      );
+      user = data.user;
+      nodes.push(...data.search.nodes);
+      cursor = data.search.pageInfo.hasNextPage
+        ? data.search.pageInfo.endCursor
+        : null;
+    } while (cursor);
+  }
+  if (!nodes.length && read("github")?.prs?.length)
+    throw Error("Empty contribution search");
+  return github(user, nodes);
 }
 async function projects() {
   const repos = [];

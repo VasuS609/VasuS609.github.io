@@ -65,6 +65,16 @@ try {
         ),
       );
       assert.equal(await p.locator(".projects").count(), 1);
+      assert.equal(
+        await p
+          .locator('a:not([href^="#"]):not([target="_blank"]), a[download]')
+          .count(),
+        0,
+      );
+      assert.equal(
+        await p.locator("nav a.primary").getAttribute("href"),
+        JSON.parse(fs.readFileSync("data/profile.json")).resume,
+      );
       await p.screenshot({ path: ".audit/" + mode + width + ".png" });
       if (width === 1440)
         await p.screenshot({
@@ -92,6 +102,7 @@ try {
     await p.keyboard.press("Escape");
   }
   for (const path of [
+    "contributions.html",
     "practice-tracker.html",
     "zenora.html",
     "resume.html",
