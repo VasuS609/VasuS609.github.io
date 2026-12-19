@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { lc, cf, github, unique } from "./normalize.mjs";
+import { lc, cf, github, unique, submissionDays } from "./normalize.mjs";
 import { setTimeout as wait } from "node:timers/promises";
 const profile = JSON.parse(fs.readFileSync("data/profile.json"));
 const dir = "data/generated/";
@@ -129,11 +129,23 @@ async function codeforces() {
     handle = encodeURIComponent(profile.codeforces);
   const user = await request(base + "info?handles=" + handle);
   await wait(2300);
-  return cf(user, await request(base + "rating?handle=" + handle));
+  const stats = cf(user, await request(base + "rating?handle=" + handle));
+  // The 53-column grid includes up to 371 calendar dates.
+  const start = new Date(Date.now() - 370 * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  stats.days = await submissionDays(async (from, count) => {
+    await wait(2300);
+    return request(
+      base + "status?handle=" + handle + "&from=" + from + "&count=" + count,
+    );
+  }, start);
+  return stats;
 }
 await Promise.all(
   Object.entries({ github: getGit, projects, leetcode, codeforces }).map(
     async ([key, fn]) => {
+      if (process.argv[2] && process.argv[2] !== key) return;
       try {
         const value = await fn();
         const changed = JSON.stringify(read(key)) !== JSON.stringify(value);

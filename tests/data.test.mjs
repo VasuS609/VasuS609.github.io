@@ -1,6 +1,44 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cf, lc, github, unique } from "../scripts/normalize.mjs";
+import {
+  cf,
+  lc,
+  github,
+  unique,
+  submissionDays,
+} from "../scripts/normalize.mjs";
+test("Codeforces groups UTC submissions and handles overlap and cutoff", async () => {
+  const pages = [
+    [
+      [5, 172800],
+      [4, 172799],
+      [3, 172798],
+    ],
+    [
+      [3, 172798],
+      [2, 86400],
+      [1, 86399],
+    ],
+  ];
+  const days = await submissionDays(
+    async (from, count) => ({
+      status: "OK",
+      result: pages[(from - 1) / count].map(([id, creationTimeSeconds]) => ({
+        id,
+        creationTimeSeconds,
+      })),
+    }),
+    "1970-01-02",
+    3,
+  );
+  assert.deepEqual(days, [
+    ["1970-01-02", 3],
+    ["1970-01-03", 1],
+  ]);
+  await assert.rejects(
+    submissionDays(async () => ({ status: "FAILED" }), "1970-01-02"),
+  );
+});
 test("GitHub groups only supplied merged results and flattens calendar", () => {
   const user = {
     login: "dev",

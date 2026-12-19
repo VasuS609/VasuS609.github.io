@@ -47,6 +47,35 @@ export function lc(data) {
     ]),
   };
 }
+const submissionPage = z.object({
+  status: z.literal("OK"),
+  result: z.array(z.object({ id: n, creationTimeSeconds: n })),
+});
+
+export async function submissionDays(fetchPage, fromDay, size = 1000) {
+  const counts = new Map();
+  const seen = new Set();
+  for (let from = 1; ; from += size) {
+    const { result } = submissionPage.parse(await fetchPage(from, size));
+    const previous = seen.size;
+    for (const { id, creationTimeSeconds } of result) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const day = new Date(creationTimeSeconds * 1000)
+        .toISOString()
+        .slice(0, 10);
+      if (day >= fromDay) counts.set(day, (counts.get(day) || 0) + 1);
+    }
+    if (
+      result.length < size ||
+      result.at(-1).creationTimeSeconds * 1000 < Date.parse(fromDay)
+    )
+      break;
+    if (seen.size === previous) throw Error("Codeforces repeated a page");
+  }
+  return [...counts].sort(([a], [b]) => a.localeCompare(b));
+}
+
 export function cf(user, ratings) {
   const info = z
     .object({

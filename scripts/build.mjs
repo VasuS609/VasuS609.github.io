@@ -111,6 +111,7 @@ const note = Object.entries(meta)
 const charts = [
   ["GitHub", gh.days, "contributions", git],
   ["LeetCode", lc.days, "submissions", leet],
+  ["Codeforces", cf.days, "submissions", forces],
 ].filter((a) => a[1]);
 function heat([name, days, unit, url], index) {
   const map = new Map(days),

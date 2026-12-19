@@ -133,6 +133,7 @@ h2,
   margin: 0;
 }
 .switch {
+  display: flex;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -435,6 +436,15 @@ dialog form {
   }
 }
 @media (max-width: 520px) {
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    flex: 1;
+  }
+  .calendar small {
+    display: block;
+  }
   nav {
     display: grid;
     grid-template-columns: max-content max-content 1fr;

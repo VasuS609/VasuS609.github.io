@@ -76,6 +76,15 @@ try {
   for (const btn of await p.locator(".switch button").all()) {
     await btn.click();
     assert.equal(await btn.getAttribute("aria-pressed"), "true");
+    const visible = p.locator(".calendar:not([hidden])");
+    assert.equal(
+      await visible.getAttribute("id"),
+      await btn.getAttribute("aria-controls"),
+    );
+    await visible.locator("img").evaluate((img) => img.decode());
+    if ((await visible.getAttribute("id")) === "Codeforces") {
+      await visible.locator("..").screenshot({ path: ".audit/codeforces.png" });
+    }
   }
   for (const btn of await p.locator("[data-preview]").all()) {
     await btn.click();

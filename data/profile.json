@@ -31,17 +31,46 @@
     ],
     "Frontend": [
       "React",
-      "Next.js"
+      "Next.js",
+      "React Router",
+      "Zustand",
+      "Tailwind CSS"
     ],
-    "Backend & data": [
+    "UI & charts": [
+      "Recharts",
+      "Framer Motion",
+      "Material UI",
+      "PrimeReact"
+    ],
+    "Backend & APIs": [
       "Node.js",
       "Express",
+      "Zod",
+      "JWT",
+      "Axios"
+    ],
+    "Databases": [
       "PostgreSQL",
+      "MongoDB",
       "Redis"
     ],
-    "Tools": [
+    "Data access": [
+      "Prisma",
+      "Mongoose",
+      "Supabase",
+      "Firebase"
+    ],
+    "AI APIs": [
+      "OpenAI",
+      "Google Gemini"
+    ],
+    "Developer tools": [
       "Git",
-      "Docker"
+      "Docker",
+      "Vite",
+      "ESLint",
+      "Playwright",
+      "GitHub Actions"
     ]
   },
   "projects": [
