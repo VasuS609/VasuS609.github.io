@@ -1,9 +1,9 @@
 {
   "solved": {
-    "All": 543,
-    "Easy": 173,
-    "Medium": 320,
-    "Hard": 50
+    "All": 546,
+    "Easy": 174,
+    "Medium": 321,
+    "Hard": 51
   },
   "rank": {
     "rating": 1526.0596132109613,
@@ -11,6 +11,21 @@
     "attendedContestsCount": 17
   },
   "recent": [
+    {
+      "title": "Find Right Interval",
+      "titleSlug": "find-right-interval",
+      "timestamp": "1797666504"
+    },
+    {
+      "title": "Parsing A Boolean Expression",
+      "titleSlug": "parsing-a-boolean-expression",
+      "timestamp": "1797663583"
+    },
+    {
+      "title": "Check If String Is a Prefix of Array",
+      "titleSlug": "check-if-string-is-a-prefix-of-array",
+      "timestamp": "1797654726"
+    },
     {
       "title": "Minimum Cost to Divide Array Into Subarrays",
       "titleSlug": "minimum-cost-to-divide-array-into-subarrays",
@@ -35,21 +50,6 @@
       "title": "Evaluate Division",
       "titleSlug": "evaluate-division",
       "timestamp": "1797419436"
-    },
-    {
-      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
-      "titleSlug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
-      "timestamp": "1797415043"
-    },
-    {
-      "title": "Frog Jump",
-      "titleSlug": "frog-jump",
-      "timestamp": "1797344133"
-    },
-    {
-      "title": "Find All Groups of Farmland",
-      "titleSlug": "find-all-groups-of-farmland",
-      "timestamp": "1797340752"
     }
   ],
   "badges": [
@@ -1147,6 +1147,10 @@
     [
       "2026-12-18",
       11
+    ],
+    [
+      "2026-12-19",
+      6
     ]
   ]
 }
