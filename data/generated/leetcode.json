@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 546,
-    "Easy": 174,
-    "Medium": 321,
+    "All": 551,
+    "Easy": 176,
+    "Medium": 324,
     "Hard": 51
   },
   "rank": {
@@ -11,6 +11,31 @@
     "attendedContestsCount": 17
   },
   "recent": [
+    {
+      "title": "Count Good Arrays",
+      "titleSlug": "count-good-arrays",
+      "timestamp": "1797736640"
+    },
+    {
+      "title": "Sum of Subarray Extremum Ratios III",
+      "titleSlug": "sum-of-subarray-extremum-ratios-iii",
+      "timestamp": "1797735016"
+    },
+    {
+      "title": "Total Character Score",
+      "titleSlug": "total-character-score",
+      "timestamp": "1797734246"
+    },
+    {
+      "title": "Count Subarrays With Exactly Two Equal Endpoints",
+      "titleSlug": "count-subarrays-with-exactly-two-equal-endpoints",
+      "timestamp": "1797691655"
+    },
+    {
+      "title": "Sum of Subarray Extremum Ratios I",
+      "titleSlug": "sum-of-subarray-extremum-ratios-i",
+      "timestamp": "1797691090"
+    },
     {
       "title": "Find Right Interval",
       "titleSlug": "find-right-interval",
@@ -25,31 +50,6 @@
       "title": "Check If String Is a Prefix of Array",
       "titleSlug": "check-if-string-is-a-prefix-of-array",
       "timestamp": "1797654726"
-    },
-    {
-      "title": "Minimum Cost to Divide Array Into Subarrays",
-      "titleSlug": "minimum-cost-to-divide-array-into-subarrays",
-      "timestamp": "1797600109"
-    },
-    {
-      "title": "Minimum Cost to Cut a Stick",
-      "titleSlug": "minimum-cost-to-cut-a-stick",
-      "timestamp": "1797583302"
-    },
-    {
-      "title": "Longest Arithmetic Sequence After Changing At Most One Element",
-      "titleSlug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
-      "timestamp": "1797580063"
-    },
-    {
-      "title": "Partition Array for Maximum Sum",
-      "titleSlug": "partition-array-for-maximum-sum",
-      "timestamp": "1797422282"
-    },
-    {
-      "title": "Evaluate Division",
-      "titleSlug": "evaluate-division",
-      "timestamp": "1797419436"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-20",
-      1
-    ],
     [
       "2025-12-21",
       1
@@ -1150,7 +1146,11 @@
     ],
     [
       "2026-12-19",
-      6
+      10
+    ],
+    [
+      "2026-12-20",
+      5
     ]
   ]
 }
