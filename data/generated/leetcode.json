@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 551,
+    "All": 552,
     "Easy": 176,
-    "Medium": 324,
+    "Medium": 325,
     "Hard": 51
   },
   "rank": {
@@ -11,6 +11,11 @@
     "attendedContestsCount": 17
   },
   "recent": [
+    {
+      "title": "Sum of Subarray Ranges",
+      "titleSlug": "sum-of-subarray-ranges",
+      "timestamp": "1797775836"
+    },
     {
       "title": "Count Good Arrays",
       "titleSlug": "count-good-arrays",
@@ -45,11 +50,6 @@
       "title": "Parsing A Boolean Expression",
       "titleSlug": "parsing-a-boolean-expression",
       "timestamp": "1797663583"
-    },
-    {
-      "title": "Check If String Is a Prefix of Array",
-      "titleSlug": "check-if-string-is-a-prefix-of-array",
-      "timestamp": "1797654726"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-21",
-      1
-    ],
     [
       "2025-12-23",
       6
@@ -1150,7 +1146,7 @@
     ],
     [
       "2026-12-20",
-      5
+      6
     ]
   ]
 }
