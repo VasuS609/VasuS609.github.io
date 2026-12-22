@@ -1,9 +1,9 @@
 {
   "solved": {
-    "All": 552,
-    "Easy": 176,
+    "All": 554,
+    "Easy": 177,
     "Medium": 325,
-    "Hard": 51
+    "Hard": 52
   },
   "rank": {
     "rating": 1526.0596132109613,
@@ -11,6 +11,16 @@
     "attendedContestsCount": 17
   },
   "recent": [
+    {
+      "title": "Minimum Deletions for At Most K Distinct Characters",
+      "titleSlug": "minimum-deletions-for-at-most-k-distinct-characters",
+      "timestamp": "1797915579"
+    },
+    {
+      "title": "Check if an Original String Exists Given Two Encoded Strings",
+      "titleSlug": "check-if-an-original-string-exists-given-two-encoded-strings",
+      "timestamp": "1797869371"
+    },
     {
       "title": "Sum of Subarray Ranges",
       "titleSlug": "sum-of-subarray-ranges",
@@ -40,16 +50,6 @@
       "title": "Sum of Subarray Extremum Ratios I",
       "titleSlug": "sum-of-subarray-extremum-ratios-i",
       "timestamp": "1797691090"
-    },
-    {
-      "title": "Find Right Interval",
-      "titleSlug": "find-right-interval",
-      "timestamp": "1797666504"
-    },
-    {
-      "title": "Parsing A Boolean Expression",
-      "titleSlug": "parsing-a-boolean-expression",
-      "timestamp": "1797663583"
     }
   ],
   "badges": [
@@ -1147,6 +1147,14 @@
     [
       "2026-12-20",
       6
+    ],
+    [
+      "2026-12-21",
+      3
+    ],
+    [
+      "2026-12-22",
+      2
     ]
   ]
 }
