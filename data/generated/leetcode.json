@@ -1,9 +1,9 @@
 {
   "solved": {
-    "All": 554,
+    "All": 556,
     "Easy": 177,
-    "Medium": 325,
-    "Hard": 52
+    "Medium": 326,
+    "Hard": 53
   },
   "rank": {
     "rating": 1526.0596132109613,
@@ -11,6 +11,16 @@
     "attendedContestsCount": 17
   },
   "recent": [
+    {
+      "title": "Bitwise AND of Numbers Range",
+      "titleSlug": "bitwise-and-of-numbers-range",
+      "timestamp": "1798037959"
+    },
+    {
+      "title": "Total Appeal of A String",
+      "titleSlug": "total-appeal-of-a-string",
+      "timestamp": "1798035832"
+    },
     {
       "title": "Minimum Deletions for At Most K Distinct Characters",
       "titleSlug": "minimum-deletions-for-at-most-k-distinct-characters",
@@ -40,16 +50,6 @@
       "title": "Total Character Score",
       "titleSlug": "total-character-score",
       "timestamp": "1797734246"
-    },
-    {
-      "title": "Count Subarrays With Exactly Two Equal Endpoints",
-      "titleSlug": "count-subarrays-with-exactly-two-equal-endpoints",
-      "timestamp": "1797691655"
-    },
-    {
-      "title": "Sum of Subarray Extremum Ratios I",
-      "titleSlug": "sum-of-subarray-extremum-ratios-i",
-      "timestamp": "1797691090"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-24",
-      4
-    ],
     [
       "2025-12-25",
       2
@@ -1151,6 +1147,10 @@
     [
       "2026-12-22",
       2
+    ],
+    [
+      "2026-12-23",
+      5
     ]
   ]
 }
