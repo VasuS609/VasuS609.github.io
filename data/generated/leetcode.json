@@ -1,16 +1,26 @@
 {
   "solved": {
-    "All": 556,
+    "All": 558,
     "Easy": 177,
-    "Medium": 326,
+    "Medium": 328,
     "Hard": 53
   },
   "rank": {
-    "rating": 1526.0596132109613,
-    "globalRanking": 337351,
-    "attendedContestsCount": 17
+    "rating": 1569.739229208289,
+    "globalRanking": 260301,
+    "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "Zigzag Conversion",
+      "titleSlug": "zigzag-conversion",
+      "timestamp": "1798108958"
+    },
+    {
+      "title": "Bulb Switcher",
+      "titleSlug": "bulb-switcher",
+      "timestamp": "1798105937"
+    },
     {
       "title": "Bitwise AND of Numbers Range",
       "titleSlug": "bitwise-and-of-numbers-range",
@@ -40,16 +50,6 @@
       "title": "Count Good Arrays",
       "titleSlug": "count-good-arrays",
       "timestamp": "1797736640"
-    },
-    {
-      "title": "Sum of Subarray Extremum Ratios III",
-      "titleSlug": "sum-of-subarray-extremum-ratios-iii",
-      "timestamp": "1797735016"
-    },
-    {
-      "title": "Total Character Score",
-      "titleSlug": "total-character-score",
-      "timestamp": "1797734246"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-25",
-      2
-    ],
     [
       "2025-12-27",
       1
@@ -1151,6 +1147,10 @@
     [
       "2026-12-23",
       5
+    ],
+    [
+      "2026-12-24",
+      3
     ]
   ]
 }
