@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 558,
+    "All": 562,
     "Easy": 177,
-    "Medium": 328,
+    "Medium": 332,
     "Hard": 53
   },
   "rank": {
@@ -11,6 +11,26 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "Partition Array into Disjoint Intervals",
+      "titleSlug": "partition-array-into-disjoint-intervals",
+      "timestamp": "1798206797"
+    },
+    {
+      "title": "Minimum Additions to Make Valid String",
+      "titleSlug": "minimum-additions-to-make-valid-string",
+      "timestamp": "1798204973"
+    },
+    {
+      "title": "Maximum Candies Allocated to K Children",
+      "titleSlug": "maximum-candies-allocated-to-k-children",
+      "timestamp": "1798204249"
+    },
+    {
+      "title": "Bulb Switcher II",
+      "titleSlug": "bulb-switcher-ii",
+      "timestamp": "1798202223"
+    },
     {
       "title": "Zigzag Conversion",
       "titleSlug": "zigzag-conversion",
@@ -30,26 +50,6 @@
       "title": "Total Appeal of A String",
       "titleSlug": "total-appeal-of-a-string",
       "timestamp": "1798035832"
-    },
-    {
-      "title": "Minimum Deletions for At Most K Distinct Characters",
-      "titleSlug": "minimum-deletions-for-at-most-k-distinct-characters",
-      "timestamp": "1797915579"
-    },
-    {
-      "title": "Check if an Original String Exists Given Two Encoded Strings",
-      "titleSlug": "check-if-an-original-string-exists-given-two-encoded-strings",
-      "timestamp": "1797869371"
-    },
-    {
-      "title": "Sum of Subarray Ranges",
-      "titleSlug": "sum-of-subarray-ranges",
-      "timestamp": "1797775836"
-    },
-    {
-      "title": "Count Good Arrays",
-      "titleSlug": "count-good-arrays",
-      "timestamp": "1797736640"
     }
   ],
   "badges": [
@@ -1151,6 +1151,10 @@
     [
       "2026-12-24",
       3
+    ],
+    [
+      "2026-12-25",
+      6
     ]
   ]
 }
