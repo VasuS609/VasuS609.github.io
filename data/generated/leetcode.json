@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 562,
-    "Easy": 177,
-    "Medium": 332,
+    "All": 565,
+    "Easy": 179,
+    "Medium": 333,
     "Hard": 53
   },
   "rank": {
@@ -11,6 +11,26 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "Traffic Signal Color",
+      "titleSlug": "traffic-signal-color",
+      "timestamp": "1798343040"
+    },
+    {
+      "title": "Permutation Difference Between Two Strings II",
+      "titleSlug": "permutation-difference-between-two-strings-ii",
+      "timestamp": "1798339555"
+    },
+    {
+      "title": "Maximum Reachable Level",
+      "titleSlug": "maximum-reachable-level",
+      "timestamp": "1798339087"
+    },
+    {
+      "title": "Toggle Light Bulbs",
+      "titleSlug": "toggle-light-bulbs",
+      "timestamp": "1798296019"
+    },
     {
       "title": "Partition Array into Disjoint Intervals",
       "titleSlug": "partition-array-into-disjoint-intervals",
@@ -30,26 +50,6 @@
       "title": "Bulb Switcher II",
       "titleSlug": "bulb-switcher-ii",
       "timestamp": "1798202223"
-    },
-    {
-      "title": "Zigzag Conversion",
-      "titleSlug": "zigzag-conversion",
-      "timestamp": "1798108958"
-    },
-    {
-      "title": "Bulb Switcher",
-      "titleSlug": "bulb-switcher",
-      "timestamp": "1798105937"
-    },
-    {
-      "title": "Bitwise AND of Numbers Range",
-      "titleSlug": "bitwise-and-of-numbers-range",
-      "timestamp": "1798037959"
-    },
-    {
-      "title": "Total Appeal of A String",
-      "titleSlug": "total-appeal-of-a-string",
-      "timestamp": "1798035832"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-27",
-      1
-    ],
     [
       "2025-12-28",
       1
@@ -1155,6 +1151,14 @@
     [
       "2026-12-25",
       6
+    ],
+    [
+      "2026-12-26",
+      3
+    ],
+    [
+      "2026-12-27",
+      3
     ]
   ]
 }
