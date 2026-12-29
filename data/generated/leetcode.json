@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 565,
+    "All": 566,
     "Easy": 179,
-    "Medium": 333,
+    "Medium": 334,
     "Hard": 53
   },
   "rank": {
@@ -11,6 +11,11 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "Minimum Lights to Illuminate a Road",
+      "titleSlug": "minimum-lights-to-illuminate-a-road",
+      "timestamp": "1798471700"
+    },
     {
       "title": "Traffic Signal Color",
       "titleSlug": "traffic-signal-color",
@@ -45,11 +50,6 @@
       "title": "Maximum Candies Allocated to K Children",
       "titleSlug": "maximum-candies-allocated-to-k-children",
       "timestamp": "1798204249"
-    },
-    {
-      "title": "Bulb Switcher II",
-      "titleSlug": "bulb-switcher-ii",
-      "timestamp": "1798202223"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-29",
-      17
-    ],
     [
       "2025-12-31",
       4
@@ -1154,6 +1150,10 @@
     ],
     [
       "2026-12-27",
+      3
+    ],
+    [
+      "2026-12-28",
       3
     ]
   ]
