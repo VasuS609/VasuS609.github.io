@@ -1,9 +1,9 @@
 {
   "solved": {
-    "All": 566,
+    "All": 567,
     "Easy": 179,
     "Medium": 334,
-    "Hard": 53
+    "Hard": 54
   },
   "rank": {
     "rating": 1569.739229208289,
@@ -11,6 +11,11 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "titleSlug": "maximum-profit-from-valid-topological-order-in-dag",
+      "timestamp": "1798556466"
+    },
     {
       "title": "Minimum Lights to Illuminate a Road",
       "titleSlug": "minimum-lights-to-illuminate-a-road",
@@ -45,11 +50,6 @@
       "title": "Minimum Additions to Make Valid String",
       "titleSlug": "minimum-additions-to-make-valid-string",
       "timestamp": "1798204973"
-    },
-    {
-      "title": "Maximum Candies Allocated to K Children",
-      "titleSlug": "maximum-candies-allocated-to-k-children",
-      "timestamp": "1798204249"
     }
   ],
   "badges": [
@@ -1155,6 +1155,10 @@
     [
       "2026-12-28",
       3
+    ],
+    [
+      "2026-12-29",
+      5
     ]
   ]
 }
