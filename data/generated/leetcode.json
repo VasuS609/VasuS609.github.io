@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 567,
-    "Easy": 179,
-    "Medium": 334,
+    "All": 569,
+    "Easy": 180,
+    "Medium": 335,
     "Hard": 54
   },
   "rank": {
@@ -11,6 +11,16 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "My Calendar I",
+      "titleSlug": "my-calendar-i",
+      "timestamp": "1798651652"
+    },
+    {
+      "title": "Kth Distinct String in an Array",
+      "titleSlug": "kth-distinct-string-in-an-array",
+      "timestamp": "1798639312"
+    },
     {
       "title": "Maximum Profit from Valid Topological Order in DAG",
       "titleSlug": "maximum-profit-from-valid-topological-order-in-dag",
@@ -40,16 +50,6 @@
       "title": "Toggle Light Bulbs",
       "titleSlug": "toggle-light-bulbs",
       "timestamp": "1798296019"
-    },
-    {
-      "title": "Partition Array into Disjoint Intervals",
-      "titleSlug": "partition-array-into-disjoint-intervals",
-      "timestamp": "1798206797"
-    },
-    {
-      "title": "Minimum Additions to Make Valid String",
-      "titleSlug": "minimum-additions-to-make-valid-string",
-      "timestamp": "1798204973"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2025-12-31",
-      4
-    ],
     [
       "2026-01-01",
       1
@@ -1159,6 +1155,10 @@
     [
       "2026-12-29",
       5
+    ],
+    [
+      "2026-12-30",
+      4
     ]
   ]
 }
