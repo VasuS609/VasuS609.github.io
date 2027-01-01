@@ -1,8 +1,8 @@
 {
   "solved": {
-    "All": 569,
+    "All": 570,
     "Easy": 180,
-    "Medium": 335,
+    "Medium": 336,
     "Hard": 54
   },
   "rank": {
@@ -11,6 +11,16 @@
     "attendedContestsCount": 19
   },
   "recent": [
+    {
+      "title": "My Calendar II",
+      "titleSlug": "my-calendar-ii",
+      "timestamp": "1798714459"
+    },
+    {
+      "title": "Find Center of Star Graph",
+      "titleSlug": "find-center-of-star-graph",
+      "timestamp": "1798710359"
+    },
     {
       "title": "My Calendar I",
       "titleSlug": "my-calendar-i",
@@ -40,16 +50,6 @@
       "title": "Permutation Difference Between Two Strings II",
       "titleSlug": "permutation-difference-between-two-strings-ii",
       "timestamp": "1798339555"
-    },
-    {
-      "title": "Maximum Reachable Level",
-      "titleSlug": "maximum-reachable-level",
-      "timestamp": "1798339087"
-    },
-    {
-      "title": "Toggle Light Bulbs",
-      "titleSlug": "toggle-light-bulbs",
-      "timestamp": "1798296019"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2026-01-01",
-      1
-    ],
     [
       "2026-01-02",
       2
@@ -1159,6 +1155,10 @@
     [
       "2026-12-30",
       4
+    ],
+    [
+      "2026-12-31",
+      3
     ]
   ]
 }
