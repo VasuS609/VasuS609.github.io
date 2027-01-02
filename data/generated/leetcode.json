@@ -1,16 +1,26 @@
 {
   "solved": {
-    "All": 570,
-    "Easy": 180,
+    "All": 571,
+    "Easy": 181,
     "Medium": 336,
     "Hard": 54
   },
   "rank": {
-    "rating": 1569.739229208289,
-    "globalRanking": 260301,
-    "attendedContestsCount": 19
+    "rating": 1586.445568411408,
+    "globalRanking": 237028,
+    "attendedContestsCount": 20
   },
   "recent": [
+    {
+      "title": "Second Largest Digit in a String",
+      "titleSlug": "second-largest-digit-in-a-string",
+      "timestamp": "1798878180"
+    },
+    {
+      "title": "First Bad Version",
+      "titleSlug": "first-bad-version",
+      "timestamp": "1798823403"
+    },
     {
       "title": "My Calendar II",
       "titleSlug": "my-calendar-ii",
@@ -40,16 +50,6 @@
       "title": "Minimum Lights to Illuminate a Road",
       "titleSlug": "minimum-lights-to-illuminate-a-road",
       "timestamp": "1798471700"
-    },
-    {
-      "title": "Traffic Signal Color",
-      "titleSlug": "traffic-signal-color",
-      "timestamp": "1798343040"
-    },
-    {
-      "title": "Permutation Difference Between Two Strings II",
-      "titleSlug": "permutation-difference-between-two-strings-ii",
-      "timestamp": "1798339555"
     }
   ],
   "badges": [
@@ -64,10 +64,6 @@
     }
   ],
   "days": [
-    [
-      "2026-01-02",
-      2
-    ],
     [
       "2026-01-18",
       2
@@ -1159,6 +1155,14 @@
     [
       "2026-12-31",
       3
+    ],
+    [
+      "2027-01-01",
+      1
+    ],
+    [
+      "2027-01-02",
+      2
     ]
   ]
 }
